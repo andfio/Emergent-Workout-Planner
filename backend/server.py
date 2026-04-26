@@ -150,7 +150,7 @@ PREDEFINED_EXERCISES = [
     {"name": "Dips per Tricipiti", "muscle_group": "braccia", "description": "Dips a panca"},
     # Core
     {"name": "Crunch", "muscle_group": "core", "description": "Addominali classici"},
-    {"name": "Plank", "moiscle_group": "core", "muscle_group": "core", "description": "Tenuta isometrica"},
+    {"name": "Plank", "muscle_group": "core", "description": "Tenuta isometrica"},
     {"name": "Russian Twist", "muscle_group": "core", "description": "Rotazioni del busto"},
     {"name": "Leg Raises", "muscle_group": "core", "description": "Sollevamento gambe"},
     {"name": "Mountain Climbers", "muscle_group": "core", "description": "Esercizio dinamico"},
