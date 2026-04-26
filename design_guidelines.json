@@ -1,0 +1,157 @@
+{
+  "project_name": "GymRoutine",
+  "app_type": "mobile_web_app",
+  "language": "Italian",
+  "theme": "dark",
+  "archetype": "2_performance_pro",
+  "design_philosophy": {
+    "core_principles": [
+      "Tactical Minimalism: Remove all unnecessary decorations. Use sharp, high-contrast elements.",
+      "Big Touch Targets: Sweaty hands need large, forgiving tap areas (min height 56px / h-14).",
+      "Focus & Intensity: Deep obsidian backgrounds with striking 'Electric Blaze' red accents to drive motivation.",
+      "Glanceability: Crucial numbers (reps, timer, weights) must be massive and instantly readable."
+    ],
+    "emotion": "Energetic, precise, motivational, heavy-duty"
+  },
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#121212",
+      "surface_elevated": "#1C1C1E"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A",
+      "inverse": "#050505"
+    },
+    "brand": {
+      "primary": "#FF3B30",
+      "primary_hover": "#FF4F45",
+      "accent": "#007AFF",
+      "success": "#32D74B"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "focus": "#FF3B30"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "heading": "'Bebas Neue', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "sizing": {
+      "h1": "text-5xl sm:text-6xl uppercase tracking-wider",
+      "h2": "text-4xl uppercase tracking-wide",
+      "h3": "text-2xl sm:text-3xl uppercase",
+      "h4": "text-xl font-bold",
+      "body": "text-base tracking-wide",
+      "small": "text-sm uppercase tracking-[0.1em]",
+      "timer_display": "text-[20vw] sm:text-8xl font-black tabular-nums tracking-tighter"
+    },
+    "rules": [
+      "Use Bebas Neue for all headers and numeric displays (like timers and sets) to give a heavy athletic feel.",
+      "Use Manrope for body text with slightly increased letter spacing for legibility.",
+      "Never use pure gray text; slightly tint with blue or red depending on the adjacent accent."
+    ]
+  },
+  "spacing_and_layout": {
+    "spacing_scale": "Generous: p-4, p-6, p-8. Touch targets must have generous internal padding.",
+    "grid_system": "Control Room Protocol (Dense, high-utility, edge-to-edge on mobile)",
+    "container_rules": "Mobile-first full width cards with 1px solid border. Minimal border-radius (rounded-md or rounded-none) for a rugged feel.",
+    "alignment": "Left-align dense data (sets/reps). Center-align massive active elements (Rest Timer)."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF3B30] text-white uppercase font-heading tracking-widest text-xl h-14 md:h-16 w-full flex items-center justify-center rounded-sm hover:bg-[#FF4F45] transition-colors",
+      "secondary": "bg-[#1C1C1E] text-white border border-white/10 uppercase font-heading tracking-widest text-lg h-14 w-full flex items-center justify-center rounded-sm",
+      "icon_button": "h-14 w-14 bg-[#1C1C1E] border border-white/10 flex items-center justify-center rounded-sm text-white"
+    },
+    "inputs": {
+      "text": "bg-[#121212] border-b-2 border-white/20 text-white p-4 text-lg focus:border-[#FF3B30] focus:outline-none transition-colors w-full placeholder:text-zinc-600 rounded-none",
+      "number_stepper": "Massive touch targets for + and - buttons surrounding a bold numeric input. Use tabular-nums."
+    },
+    "cards": {
+      "workout_card": "bg-[#121212] border border-white/10 p-5 rounded-sm shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col gap-2",
+      "active_set": "bg-[#1C1C1E] border-l-4 border-[#FF3B30] p-4 flex justify-between items-center"
+    },
+    "navigation": {
+      "bottom_tab": "Fixed bottom w-full bg-[#050505]/90 backdrop-blur-xl border-t border-white/10 h-20 flex justify-around items-center pb-safe",
+      "header": "Sticky top-0 bg-[#050505]/90 backdrop-blur-xl z-50 p-4 border-b border-white/10 flex items-center justify-between"
+    }
+  },
+  "interactive_elements": {
+    "rest_timer": "Massive circular progress or edge-to-edge loading bar in Volt Blue (#007AFF) or Electric Blaze (#FF3B30). Huge monospace countdown in center.",
+    "haptic_feedback_rules": "Provide visual cues (flash of color, scale transform) for logging a set, mimicking haptic physical completion."
+  },
+  "motion": {
+    "hover": "Scale down slightly (scale-95) to simulate a physical button press. Do NOT lift up.",
+    "page_transition": "Slide in from right (like a native mobile app) or instant snap.",
+    "timer_pulse": "Subtle opacity pulse (animate-pulse) on the active timer text when below 10 seconds."
+  },
+  "media": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone or Bold weight to match the heavy UI. High contrast.",
+      "installation": "yarn add @phosphor-icons/react"
+    },
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/b955238f-2d81-45ae-87aa-3afab38fadac/images/4917098e5f9f7e5a428ec2b2319b7cebd463abaaa6a3cb63330278aa8f1f6b1b.png",
+        "description": "Dark cinematic macro shot of a knurled barbell resting on gym mats, dramatic neon volt blue lighting in the background.",
+        "usage": "Use as a low-opacity background for the 'Start Workout' or Home dashboard header."
+      },
+      "texture_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/b955238f-2d81-45ae-87aa-3afab38fadac/images/cdb67dc7c0ac6c9f7b29463992ca40701e2e2336412806a1a40c8d20d4596c82.png",
+        "description": "Abstract dark athletic texture, carbon fiber with subtle electric neon red glowing lines.",
+        "usage": "Use as an overlay or background tile for high-intensity active workout screens."
+      },
+      "motivation_1": {
+        "url": "https://images.pexels.com/photos/17944268/pexels-photo-17944268.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Black and white photo of a muscular man weightlifting indoors.",
+        "usage": "Category cover for heavy lifting or empty state for history."
+      },
+      "motivation_2": {
+        "url": "https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "A strong female weightlifter squats with a barbell in a dimly lit gym.",
+        "usage": "Category cover for leg day / squats."
+      }
+    },
+    "image_treatment": "All photographic images must have a heavy dark overlay (e.g., bg-black/60) to ensure high-contrast text readability. Never use un-overlayed images behind text."
+  },
+  "testing": {
+    "rules": [
+      "All interactive elements MUST include data-testid attribute in kebab-case."
+    ],
+    "examples": {
+      "start_workout": "data-testid='btn-start-workout'",
+      "add_set": "data-testid='btn-add-set'",
+      "log_weight": "data-testid='input-log-weight'",
+      "complete_exercise": "data-testid='btn-complete-exercise'"
+    }
+  },
+  "italian_copy_dictionary": {
+    "workout": "Allenamento",
+    "routine": "Scheda",
+    "exercises": "Esercizi",
+    "sets": "Serie",
+    "reps": "Ripetizioni",
+    "weight": "Peso (kg)",
+    "rest": "Recupero",
+    "save": "Salva",
+    "notes": "Note",
+    "start_workout": "Inizia Allenamento",
+    "add_exercise": "Aggiungi Esercizio",
+    "finish": "Termina"
+  },
+  "instructions_to_main_agent": [
+    "Build a mobile-first responsive web app using Tailwind and React.",
+    "Use Phosphor icons. Make touch targets massive (h-14 minimal).",
+    "Embrace the 'Performance Pro' archetype: mostly black/dark grey with #FF3B30 as the aggressive accent color.",
+    "For the Rest Timer, prioritize visual prominence. Use a large circular ring or thick progress bar.",
+    "In the Active Workout view, provide inputs for sets/reps/weight with big custom numeric steppers or large standard inputs.",
+    "Implement the UI primarily in Italian as per the dictionary."
+  ]
+}
