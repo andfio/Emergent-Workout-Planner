@@ -13,6 +13,7 @@ import { useRouter, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { api, WorkoutSession } from "../../src/api";
 import { colors, fonts } from "../../src/theme";
+import { confirmAction } from "../../src/dialog";
 
 const formatDate = (iso: string) => {
   try {
@@ -68,17 +69,22 @@ export default function HistoryScreen() {
   );
 
   const handleDelete = (w: WorkoutSession) => {
-    Alert.alert("Elimina allenamento", `Eliminare "${w.routine_name}"?`, [
-      { text: "Annulla", style: "cancel" },
+    confirmAction(
       {
-        text: "Elimina",
-        style: "destructive",
-        onPress: async () => {
+        title: "Elimina allenamento",
+        message: `Eliminare "${w.routine_name}"?`,
+        confirmText: "Elimina",
+        destructive: true,
+      },
+      async () => {
+        try {
           await api.deleteWorkout(w.id);
           load();
-        },
-      },
-    ]);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    );
   };
 
   if (loading) {

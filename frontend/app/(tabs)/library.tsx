@@ -18,6 +18,7 @@ import { useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { api, Exercise } from "../../src/api";
 import { colors, fonts, muscleGroups, muscleGroupLabel } from "../../src/theme";
+import { confirmAction } from "../../src/dialog";
 
 export default function LibraryScreen() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -75,17 +76,22 @@ export default function LibraryScreen() {
 
   const handleDelete = (ex: Exercise) => {
     if (!ex.is_custom) return;
-    Alert.alert("Elimina esercizio", `Eliminare "${ex.name}"?`, [
-      { text: "Annulla", style: "cancel" },
+    confirmAction(
       {
-        text: "Elimina",
-        style: "destructive",
-        onPress: async () => {
+        title: "Elimina esercizio",
+        message: `Eliminare "${ex.name}"?`,
+        confirmText: "Elimina",
+        destructive: true,
+      },
+      async () => {
+        try {
           await api.deleteExercise(ex.id);
           load();
-        },
-      },
-    ]);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    );
   };
 
   return (

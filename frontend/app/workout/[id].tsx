@@ -21,6 +21,7 @@ import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { api, Routine, CompletedExercise, CompletedSet } from "../../src/api";
 import { colors, fonts, muscleGroupLabel } from "../../src/theme";
+import { showChoice } from "../../src/dialog";
 
 const fmtTime = (totalSeconds: number) => {
   const m = Math.floor(totalSeconds / 60);
@@ -190,11 +191,15 @@ export default function WorkoutSession() {
   };
 
   const handleQuit = () => {
-    Alert.alert("Termina allenamento?", "Cosa vuoi fare?", [
-      { text: "Continua", style: "cancel" },
-      { text: "Annulla allenamento", style: "destructive", onPress: () => router.back() },
-      { text: "Salva e termina", onPress: handleFinish },
-    ]);
+    showChoice({
+      title: "Termina allenamento?",
+      message: "Cosa vuoi fare?",
+      options: [
+        { label: "Continua", style: "cancel" },
+        { label: "Annulla allenamento", style: "destructive", onPress: () => router.back() },
+        { label: "Salva e termina", onPress: handleFinish },
+      ],
+    });
   };
 
   const handleFinish = async () => {

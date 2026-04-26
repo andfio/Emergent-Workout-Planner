@@ -15,6 +15,7 @@ import { useRouter, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { api, Routine } from "../../src/api";
 import { colors, fonts, muscleGroupLabel } from "../../src/theme";
+import { confirmAction } from "../../src/dialog";
 
 export default function RoutinesScreen() {
   const router = useRouter();
@@ -41,17 +42,22 @@ export default function RoutinesScreen() {
   );
 
   const handleDelete = (r: Routine) => {
-    Alert.alert("Elimina scheda", `Vuoi eliminare "${r.name}"?`, [
-      { text: "Annulla", style: "cancel" },
+    confirmAction(
       {
-        text: "Elimina",
-        style: "destructive",
-        onPress: async () => {
+        title: "Elimina scheda",
+        message: `Vuoi eliminare "${r.name}"?`,
+        confirmText: "Elimina",
+        destructive: true,
+      },
+      async () => {
+        try {
           await api.deleteRoutine(r.id);
           load();
-        },
-      },
-    ]);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    );
   };
 
   if (loading) {
